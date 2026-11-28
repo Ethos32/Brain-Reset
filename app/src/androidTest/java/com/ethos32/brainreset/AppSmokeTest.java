@@ -87,6 +87,7 @@ public class AppSmokeTest {
     @Test public void nativeSaveAndShareAreInvoked() throws Exception {
         IntentFilter saveFilter = new IntentFilter(Intent.ACTION_CREATE_DOCUMENT);
         saveFilter.addCategory(Intent.CATEGORY_OPENABLE);
+        saveFilter.addDataType("image/png");
         Instrumentation.ActivityMonitor save = instrumentation.addMonitor(
             saveFilter, new Instrumentation.ActivityResult(Activity.RESULT_CANCELED,null), true);
         try {
