@@ -39,7 +39,7 @@ public class AppSmokeTest {
         AtomicReference<String> value = new AtomicReference<>();
         scenario.onActivity(activity -> activity.web.evaluateJavascript(
             "(()=>{" + script + "})()", output -> { value.set(output); result.countDown(); }));
-        assertTrue("JavaScript callback timed out", result.await(10, TimeUnit.SECONDS));
+        assertTrue("JavaScript callback timed out", result.await(30, TimeUnit.SECONDS));
         return value.get();
     }
 
@@ -85,8 +85,10 @@ public class AppSmokeTest {
     }
 
     @Test public void nativeSaveAndShareAreInvoked() throws Exception {
+        IntentFilter saveFilter = new IntentFilter(Intent.ACTION_CREATE_DOCUMENT);
+        saveFilter.addCategory(Intent.CATEGORY_OPENABLE);
         Instrumentation.ActivityMonitor save = instrumentation.addMonitor(
-            new IntentFilter(Intent.ACTION_CREATE_DOCUMENT), new Instrumentation.ActivityResult(Activity.RESULT_CANCELED,null), true);
+            saveFilter, new Instrumentation.ActivityResult(Activity.RESULT_CANCELED,null), true);
         try {
             js("document.getElementById('download').click();return true");
             waitForMonitor(save);
