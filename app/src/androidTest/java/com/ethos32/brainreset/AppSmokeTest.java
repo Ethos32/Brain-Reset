@@ -54,7 +54,7 @@ public class AppSmokeTest {
     @Test public void tasksPersistAndSyncWidget() throws Exception {
         assertEquals("30", js("return document.querySelectorAll('#days button').length"));
         assertEquals("0", js("return stats().n"));
-        js("for(let d=1;d<=30;d++){document.querySelectorAll('#days button')[d-1].click();document.querySelectorAll('#tasks input').forEach(input=>input.click())}return true");
+        js("for(let d=1;d<=30;d++){document.querySelectorAll('#days button')[d-1].click();for(let t=0;t<10;t++)document.querySelectorAll('#tasks input')[t].click()}return true");
         assertEquals("300", js("return stats().n"));
         assertEquals("30", js("return stats().active"));
         assertEquals("100", js("return stats().p"));
