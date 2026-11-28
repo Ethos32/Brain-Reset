@@ -65,7 +65,7 @@ public class AppSmokeTest {
         assertEquals(180, GardenWidget.tree(300).getWidth());
         assertEquals(200, GardenWidget.tree(0).getHeight());
         js("state.name='حديقتي';save();return true");
-        scenario.onActivity(activity -> activity.web.reload());
+        scenario.recreate();
         waitForPage();
         assertEquals("300", js("return stats().n"));
         assertEquals("\"حديقتي\"", js("return document.getElementById('nickname').value"));
